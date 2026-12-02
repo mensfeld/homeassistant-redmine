@@ -38,14 +38,14 @@ A Home Assistant custom integration for creating issues in Redmine via actions. 
 2. Click **+ Add Integration**
 3. Search for **Redmine**
 4. **Step 1 - Connection**: Enter your Redmine credentials:
-   - **Redmine URL**: Full URL to your Redmine instance (e.g., `https://redmine.example.com`). The integration does not verify the TLS certificate of the Redmine server, so self-signed certificates work.
+   - **Redmine URL**: Full URL to your Redmine instance (e.g., `https://redmine.example.com`). The integration does not verify the TLS certificate of the Redmine server, so self-signed certificates work
    - **API Key**: Your Redmine API key (found in My Account > API access key)
 5. **Step 2 - Defaults**: Select default values from dropdown menus (automatically fetched from your Redmine instance):
    - **Default Project**: Project to use when not specified in action calls
    - **Default Tracker**: Tracker to use by default (e.g., Bug, Feature)
    - **Default Priority**: Priority to use by default
 
-To change the URL, the API key or the defaults later, remove the integration and add it again. The integration has no options or reconfigure flow.
+To change the URL, the API key or the defaults later, remove the integration and add it again.
 
 ## Usage
 
