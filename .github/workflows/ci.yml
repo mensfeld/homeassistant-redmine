@@ -6,6 +6,7 @@ on:
       - main
       - master
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
       - master
@@ -14,6 +15,7 @@ on:
 
 jobs:
   lint:
+    if: github.event.pull_request.draft != true
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -38,6 +40,7 @@ jobs:
         run: ruff format --check custom_components/redmine
 
   test:
+    if: github.event.pull_request.draft != true
     name: Test
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -64,6 +67,7 @@ jobs:
         run: pytest tests/ -v
 
   validate:
+    if: github.event.pull_request.draft != true
     name: Validate
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -80,7 +84,7 @@ jobs:
     name: CI Success
     needs: [lint, test, validate]
     runs-on: ubuntu-latest
-    if: always()
+    if: (always()) && github.event.pull_request.draft != true
     steps:
       - name: Check all jobs passed
         run: |
