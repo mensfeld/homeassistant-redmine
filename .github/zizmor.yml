@@ -1,0 +1,6 @@
+# The self-repository audit wants local actions referenced as `uses: $/...`,
+# which cannot carry the `@<SHA>` pin Verify Action Pins requires. Keep it off
+# until the two checks agree on the form.
+rules:
+  self-repository:
+    disable: true
